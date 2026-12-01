@@ -10106,23 +10106,15 @@ def _local_rio_das_pedras_sp(nome_local):
 
 def _ads_cidade_bloqueada(nome_local):
     """Cidades onde o anuncio AdSense fica desativado manualmente, independente
-    de raio/cobertura de loja -- pedido explicito do usuario:
-    - 2026-11-19: reativar Angelica/MS e desativar so Rio das Pedras/SP.
-    - 2026-12-01: tambem desativar em Igaracu do Tiete/SP e Barra Bonita/SP
-      (temporario).
+    de raio/cobertura de loja -- pedido explicito do usuario (2026-11-19:
+    reativar Angelica/MS e desativar so Rio das Pedras/SP; o bloqueio
+    temporario de Igaracu do Tiete/SP e Barra Bonita/SP feito em 2026-12-01
+    foi revertido no mesmo dia).
 
     Nao usa so _sem_acento pra normalizar: ha DUAS definicoes dessa funcao
     no arquivo (4617 e ~31396) e a ultima (sem lower()) vence em tempo de
     execucao -- por isso o .lower() explicito continua necessario."""
-    if _local_rio_das_pedras_sp(nome_local):
-        return True
-    texto = _sem_acento(nome_local or "").lower()
-    sp = bool(re.search(r"\bsp\b", texto)) or "sao paulo" in texto
-    if "igaracu" in texto and sp:
-        return True
-    if "barra bonita" in texto and sp:
-        return True
-    return False
+    return _local_rio_das_pedras_sp(nome_local)
 
 
 # Kill-switch temporario (pedido do usuario em 2026-11-25): anuncios
